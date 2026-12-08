@@ -22,7 +22,7 @@
 ### General Information
 - [About the Project](#about-the-project)
 - [Key Features](#key-features)
-- [How It Works](#how-it-works)
+- [How it Works](#how-it-works)
 - [Motivation](#motivation)
 
 ### Technical Deep Dive
@@ -39,13 +39,13 @@
 
 ## About the Project
 
-Dig It! Atlas is an interactive web-based atlas providing maps for **Dig It!** (Pixel Painters Corp., 1996), a 16-bit DOS platformer. It presents all **125 level maps and 5 world maps** with every enemy, collectible goodies, moving platform, and dig spot placed at its exact in-game coordinates.
+Dig It! Atlas is an interactive web-based atlas providing maps for **Dig It!** (Pixel Painters Corp., 1996), a 16-bit DOS platformer. It presents all **125 level maps and 5 world maps** with enemies, goodies, moving platforms, and dig spots placed at their exact in-game coordinates.
 
 The atlas is designed for spatial lookup, level navigation, and route planning. It clarifies where stage exits lead, which levels feature specific enemy types, how many goodies each substage holds, and where each dig spot leads.
 
-The application runs entirely in the browser as a static single-page application. All maps were rendered from the original game data and are served as static assets, allowing exploration without an emulator, local game files, or server installation.
+The application runs in the browser as a static single-page application. All maps were rendered from the original game data and are served as static assets, allowing exploration without an emulator, local game files, or server installation.
 
-Dig It! Atlas focuses specifically on comprehensive map visualization. Asset extraction, raw file browsing, and audio synthesis are handled by its companion desktop tool, [Dig It! Explorer](https://github.com/Devilquest/DigItExplorer).
+Dig It! Atlas focuses on map visualization. Asset extraction, raw file browsing, and audio synthesis are handled by its companion desktop tool, [Dig It! Explorer](https://github.com/Devilquest/DigItExplorer).
 
 *Dig It! © 1996 Pixel Painters Corp. This is an unofficial fan project, not affiliated with or endorsed by Pixel Painters Corp. or any publisher of the game. It redistributes no original game assets: all displayed maps and sprites are pre-rendered reference data.*
 
@@ -60,7 +60,7 @@ Dig It! Atlas focuses specifically on comprehensive map visualization. Asset ext
 - **Complete map catalog**: Covers all 125 level maps and 5 world maps, using the original in-game titles extracted from the game data rather than internal file stems.
 - **Independent layer controls**: Toggle terrain, enemies, goodies, mechanisms, and the original game collision layer.
 - **Multi-criteria filtering**: Combine multiple conditions to find levels matching specific criteria, such as at least 3 Draggo enemies, 5 gems, and 1 extra life.
-- **Instant search**: Search level titles in real time with matching text highlighted.
+- **Real-time level search**: Filter level titles in real time with matching text highlighted.
 - **Click-to-travel navigation**: Navigate between maps by clicking dig spots to open their destination maps, following the same routes as in the game.
 - **Interactive minimap**: Shows the full level with the current viewport and allows navigation by clicking or dragging.
 - **Stable map URLs**: Each map has a unique URL hash based on its internal stage coordinates (`#/1-1-1`), ensuring links continue to point to the same map across releases.
@@ -71,10 +71,10 @@ Dig It! Atlas focuses specifically on comprehensive map visualization. Asset ext
 
 ---
 
-## How It Works
+## How it Works
 
 1. **Select a map**: Open the Levels panel (`L`), select `Go to map` (`Ctrl / Cmd + K`) to search by name, or navigate directly via URL.
-2. **Navigate the canvas**: Drag to pan, scroll to zoom, or use the Minimap (`M`) to navigate. Press `0` to fit the map to the viewport, or `1` for original 1:1 scale.
+2. **Navigate the canvas**: Drag to pan, scroll to zoom, or move the viewport via the Minimap (`M`). Press `0` to fit the map to the viewport, or `1` for original 1:1 scale.
 3. **Toggle visibility layers**: Open the Layers panel (`Y`) to toggle individual layers. Shortcuts `C`, `E`, and `G` toggle collision, enemies, and goodies directly.
 
 <div align="center">
@@ -87,7 +87,7 @@ Dig It! Atlas focuses specifically on comprehensive map visualization. Asset ext
   <img src="docs/images/filters.png" alt="The Filters panel narrowing the level list" width="742" />
 </div>
 
-5. **Interactive map elements**: Hover over enemies, goodies, and other map elements to view their details. Click interactive dig spots to navigate to the maps they lead to. Dig It! Atlas prefetches connected maps in the background.
+5. **Inspect map elements**: Hover over enemies, goodies, and other map elements to view details. Click dig spots to open their destination maps.
 
 <div align="center">
   <img src="docs/images/click-to-travel.gif" alt="Clicking an exit and arriving at the map it leads to" width="960" />
@@ -188,7 +188,7 @@ Lossless WebP reduces data transfer to approximately 41% of standard PNG size wi
 
 ### Three-Tier Loading Architecture
 
-To serve 125 full-scale maps efficiently without a backend server, the application splits data loading into three sequential tiers:
+To serve 125 full-scale maps without a backend server, the application splits data loading into three sequential tiers:
 
 | Tier | Lifecycle | Assets Loaded |
 | :--- | :--- | :--- |
@@ -223,7 +223,7 @@ Using numeric stage indices ensures links remain stable across different game re
 | **Build Tool** | Vite 8 | Development server and static bundling |
 | **Testing** | Vitest | Domain logic and utility tests |
 
-The application minimizes external runtime dependencies to `react` and `react-dom`. Interface icons are embedded SVG, styling uses standard CSS custom properties, and routing operates via a lightweight URL fragment handler.
+The application minimizes external runtime dependencies to `react` and `react-dom`. Interface icons are embedded SVG, styling uses standard CSS custom properties, and routing operates via a URL fragment handler.
 
 ### Project Structure
 
@@ -242,9 +242,7 @@ The application minimizes external runtime dependencies to `react` and `react-do
 └── vite.config.ts           Build configuration and asset hashing
 ```
 
-### Decoupled Core Architecture
-
-The core rendering engine and domain logic operate independently of React. Coordinate transformations, canvas drawing, hit testing, and filter evaluations are implemented as standard TypeScript modules.
+### Viewport Rendering
 
 Viewport transform coordinates are held in mutable references and applied directly to the canvas, avoiding React component re-renders during panning and zooming.
 
@@ -258,7 +256,7 @@ Future roadmap considerations:
 
 - [ ] **Interactive route drawing**: Tools to draw freehand paths, place pins, and annotate levels for speedrun planning.
 - [ ] **Route URL serialization**: Encoding drawn routes into shareable URLs.
-- [ ] **Extended URL state**: Encoding zoom coordinates and active layer sets directly into the share link.
+- [ ] **Extended URL state**: Encoding zoom coordinates and active layer sets in the share link.
 
 ---
 
@@ -280,19 +278,21 @@ Future roadmap considerations:
 ## Changelog
 
 ### [1.0.1]
-- **Fixed**: Same-level maze exits now use the help cursor without canvas navigation and clarify their destination with `(this level)` in tooltips.
-- **Fixed**: Level completion exits and destination overlays now specify `World Map` as their destination route in tooltips.
-- **Added**: Identity labels and destination metadata to `Exit Destination Info` and `Bonus Destination Info` overlays on hover.
+- **Added**:
+  - **Hover destination metadata**: Identity labels and destination metadata on `Exit Destination Info` and `Bonus Destination Info` overlays.
+- **Fixed**:
+  - **Same-level maze exit tooltips**: Display `(this level)` with a help cursor instead of triggering canvas navigation.
+  - **Level completion exit tooltips**: Specify `World Map` as the destination route in exit tooltips and destination overlays.
 
 ### [1.0.0]
 - **Added**: Initial release.
-  - Interactive map viewer covering all 125 level maps and 5 world maps.
-  - Layer toggle controls with collision layer overlays.
-  - Click-to-travel navigation with in-game labels.
-  - Entity-based filtering and real-time level search.
-  - Interactive minimap and keyboard navigation shortcuts.
-  - Three-tier data loading and background prefetching.
-  - Lossless WebP compression with nearest-neighbor scaling.
+  - **Complete map catalog**: Interactive map viewer covering all 125 level maps and 5 world maps.
+  - **Independent layer controls**: Toggleable terrain, entity, mechanism, and collision layers.
+  - **Click-to-travel navigation**: Interactive dig-spot navigation with in-game labels.
+  - **Filtering and search**: Multi-criteria entity filtering and real-time level search.
+  - **Minimap and shortcuts**: Interactive viewport minimap and keyboard navigation shortcuts.
+  - **Three-tier data loading**: Initial, background-prefetch, and on-demand map loading.
+  - **Lossless WebP rendering**: Lossless WebP map assets with nearest-neighbor pixel scaling.
 
 ---
 
@@ -300,7 +300,7 @@ Future roadmap considerations:
 
 This project is licensed under the [MIT License](LICENSE).
 
-Copyright (c) 2026 Devilquest.
+Copyright &copy; 2026 Devilquest.
 
 ---
 
